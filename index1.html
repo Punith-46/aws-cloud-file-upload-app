@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account-based Cloud File Upload App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar hidden" id="topbar">
+        <div>
+          <p class="eyebrow">AWS Cloud Storage</p>
+          <h1>File Upload Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="welcome-pill" id="welcomePill">Not signed in</span>
+          <button class="primary-btn" id="manageBucketsBtn">Manage Buckets</button>
+          <button class="secondary-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <section class="auth-card" id="authCard">
+        <div class="auth-panel login-panel">
+          <h2>Login</h2>
+          <form id="loginForm" class="auth-form">
+            <input type="text" id="loginUsername" placeholder="Username" required />
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button type="submit" class="primary-btn">Login</button>
+          </form>
+        </div>
+
+        <div class="auth-panel">
+          <h2>Create your account</h2>
+          <form id="registerForm" class="auth-form">
+            <input type="text" id="fullName" placeholder="Full name" required />
+            <input type="text" id="registerUsername" placeholder="Username" required />
+            <input type="password" id="registerPassword" placeholder="Password" required />
+            <button type="submit" class="primary-btn">Register</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="bucket-panel hidden" id="bucketPanel">
+        <div class="bucket-panel-header">
+          <h3>Bucket Status</h3>
+          <span id="bucketMode">Live</span>
+        </div>
+        <div class="bucket-grid">
+          <div>
+            <span class="label">Bucket</span>
+            <strong id="bucketName"></strong>
+          </div>
+          <div>
+            <span class="label">Region</span>
+            <strong id="bucketRegion"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-card hidden" id="dashboardCard">
+        <div class="hero-copy">
+          <span class="badge">Secure • Scalable • Fast</span>
+          <h2>Upload files to your cloud workspace</h2>
+          <p>
+            Drag and drop documents, media, or project assets into the uploader
+            and monitor transfer progress in real time.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <strong id="statStorageUsed">0 MB</strong>
+            <span>Total Storage Used</span>
+          </article>
+          <article class="stat-card">
+            <strong id="statUploadedFiles">0</strong>
+            <span>Total Uploaded Files</span>
+          </article>
+          <article class="stat-card">
+            <strong id="statUsers">0</strong>
+            <span>Number of Users</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="upload-panel hidden" id="dashboardUploadPanel">
+        <div class="upload-box" id="dropZone">
+          <div class="upload-icon">☁️</div>
+          <h3>Drop files here</h3>
+          <p>or choose files from your device to begin upload</p>
+          <label class="browse-btn" for="fileInput">Browse Files</label>
+          <input type="file" id="fileInput" multiple hidden />
+        </div>
+
+        <div class="upload-list">
+          <div class="list-header">
+            <h3>Recent Upload Queue</h3>
+            <span id="uploadCount">0 files</span>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+      </section>
+
+      <section class="history-panel hidden" id="historyPanel">
+        <div class="list-header">
+          <h3>My Uploads</h3>
+          <span id="historyCount">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Filename</th>
+                <th>Upload Date</th>
+                <th>File Size</th>
+                <th>S3 URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
